@@ -411,17 +411,7 @@ public class GtidSet {
 
         @Override
         public int compareTo(Interval o) {
-            return saturatedCast(this.start - o.start);
-        }
-
-        private static int saturatedCast(long value) {
-            if (value > Integer.MAX_VALUE) {
-                return Integer.MAX_VALUE;
-            }
-            if (value < Integer.MIN_VALUE) {
-                return Integer.MIN_VALUE;
-            }
-            return (int) value;
+            return Long.compare(this.start, o.start);
         }
     }
 
